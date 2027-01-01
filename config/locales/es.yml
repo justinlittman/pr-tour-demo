@@ -6,6 +6,8 @@ es:
     on_loan: "Prestado hasta el %{due_on}"
     on_hold: "En espera"
     ready_for_you: "Te está esperando"
+  pickup_countdown_component:
+    pick_up_by: "Recógelo antes del %{time}"
   books:
     index:
       title: "Catálogo"

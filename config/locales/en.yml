@@ -6,6 +6,9 @@ en:
     on_loan: "On loan until %{due_on}"
     on_hold: "On hold"
     ready_for_you: "Waiting for you"
+  pickup_countdown_component:
+    pick_up_by: "Pick up by %{time}"
+    last_day: "Last day to pick up: %{time}"
   books:
     index:
       title: "Catalogue"

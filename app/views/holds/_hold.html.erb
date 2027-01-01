@@ -1,4 +1,7 @@
 <div class="hold">
-  <p><%= t(".position", count: hold.book.holds.pending.where(position: ...hold.position).count + 1) %></p>
+  <%= render PickupCountdownComponent.new(hold: hold) %>
+  <% unless hold.ready? %>
+    <p><%= t(".position", count: hold.book.holds.pending.where(position: ...hold.position).count + 1) %></p>
+  <% end %>
   <%= button_to t(".cancel"), book_hold_path(hold.book, hold), method: :delete %>
 </div>
