@@ -1,13 +1,13 @@
-class ReservationsController < ApplicationController
+class HoldsController < ApplicationController
   before_action :set_book
 
   def create
-    @book.reservations.create!(member: current_member)
+    @book.holds.create!(member: current_member)
     redirect_to @book, notice: t(".notice")
   end
 
   def destroy
-    @book.reservations.find(params[:id]).destroy!
+    @book.holds.find(params[:id]).destroy!
     redirect_to @book, notice: t(".notice")
   end
 

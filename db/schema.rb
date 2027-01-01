@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_144136) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_144445) do
   create_table "books", force: :cascade do |t|
     t.string "title"
     t.string "author"
@@ -18,6 +18,21 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_144136) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["isbn"], name: "index_books_on_isbn", unique: true
+  end
+
+  create_table "holds", force: :cascade do |t|
+    t.integer "book_id", null: false
+    t.integer "member_id", null: false
+    t.integer "position"
+    t.datetime "notified_at"
+    t.datetime "fulfilled_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "expires_at"
+    t.datetime "expired_at"
+    t.index ["book_id"], name: "index_holds_on_book_id"
+    t.index ["expires_at"], name: "index_holds_on_expires_at"
+    t.index ["member_id"], name: "index_holds_on_member_id"
   end
 
   create_table "loans", force: :cascade do |t|
@@ -39,20 +54,8 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_144136) do
     t.index ["email"], name: "index_members_on_email", unique: true
   end
 
-  create_table "reservations", force: :cascade do |t|
-    t.integer "book_id", null: false
-    t.integer "member_id", null: false
-    t.integer "position"
-    t.datetime "notified_at"
-    t.datetime "fulfilled_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["book_id"], name: "index_reservations_on_book_id"
-    t.index ["member_id"], name: "index_reservations_on_member_id"
-  end
-
+  add_foreign_key "holds", "books"
+  add_foreign_key "holds", "members"
   add_foreign_key "loans", "books"
   add_foreign_key "loans", "members"
-  add_foreign_key "reservations", "books"
-  add_foreign_key "reservations", "members"
 end

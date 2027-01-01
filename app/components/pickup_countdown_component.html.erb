@@ -1,0 +1,6 @@
+<p class="pickup-countdown <%= "pickup-countdown-urgent" if last_day? %>"
+   data-controller="pickup-countdown"
+   data-pickup-countdown-expires-at-value="<%= @hold.expires_at.iso8601 %>">
+  <%= message %>
+  <span data-pickup-countdown-target="remaining"></span>
+</p>

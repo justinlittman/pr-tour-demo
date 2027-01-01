@@ -5,7 +5,7 @@ class Loan < ApplicationRecord
   belongs_to :member
 
   scope :outstanding, -> { where(returned_at: nil) }
-  scope :overdue, -> { outstanding.where(due_on: ...Date.today) }
+  scope :overdue, -> { outstanding.where(due_on: ...Date.current) }
 
   before_validation :set_due_on, on: :create
   after_update_commit :offer_book_to_next_in_line, if: :just_returned?
@@ -15,7 +15,7 @@ class Loan < ApplicationRecord
   end
 
   def overdue?
-    returned_at.nil? && due_on < Date.today
+    returned_at.nil? && due_on < Date.current
   end
 
   private

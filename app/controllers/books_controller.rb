@@ -5,6 +5,6 @@ class BooksController < ApplicationController
 
   def show
     @book = Book.find(params[:id])
-    @reservation = @book.reservations.pending.find_by(member: current_member)
+    @hold = @book.holds.pending.find_by(member: current_member)
   end
 end

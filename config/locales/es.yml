@@ -4,8 +4,10 @@ es:
   availability_component:
     available: "Disponible"
     on_loan: "Prestado hasta el %{due_on}"
-    reserved: "Reservado"
+    on_hold: "En espera"
     ready_for_you: "Te está esperando"
+  pickup_countdown_component:
+    pick_up_by: "Recógelo antes del %{time}"
   books:
     index:
       title: "Catálogo"
@@ -13,14 +15,14 @@ es:
       by: "de %{author}"
       borrow: "Pedir prestado"
       return: "Devolver"
-      reserve: "Reservar"
+      place_hold: "Reservar"
   loans:
     create:
       notice: "Has pedido prestado %{title}."
     return:
       notice: "Gracias por devolver %{title}."
-  reservations:
-    reservation:
+  holds:
+    hold:
       position:
         one: "Eres el siguiente."
         other: "Eres el número %{count} en la fila."
@@ -29,8 +31,13 @@ es:
       notice: "Reservado. Te escribiremos cuando sea tu turno."
     destroy:
       notice: "Reserva cancelada."
-  reservation_mailer:
+  hold_mailer:
     ready:
       subject: "%{title} te está esperando"
       greeting: "Hola, %{name}:"
       body: "%{title} ha vuelto y te lo guardamos en el mostrador."
+      pick_up_by: "Recógelo antes del %{time}. Después pasará al siguiente en la fila."
+    expired:
+      subject: "Tu reserva de %{title} ha caducado"
+      greeting: "Hola, %{name}:"
+      body: "No recogiste %{title} a tiempo, así que ha pasado al siguiente en la fila. Puedes reservarlo de nuevo cuando quieras."

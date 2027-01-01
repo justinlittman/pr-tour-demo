@@ -13,5 +13,5 @@ end
 
 kindred = Book.find_by!(isbn: "9780807083697")
 kindred.loans.find_or_create_by!(member: ben, returned_at: nil)
-kindred.reservations.find_or_create_by!(member: cleo)
-kindred.reservations.find_or_create_by!(member: ada)
+kindred.holds.find_or_create_by!(member: cleo)
+kindred.holds.find_or_create_by!(member: ada)

@@ -8,3 +8,5 @@ body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 40rem; pad
 .availability-available { background: #dff3df; }
 .availability-ready-for-you { background: #fff1c2; }
 .actions { margin-top: 1rem; }
+.pickup-countdown { font-weight: 600; }
+.pickup-countdown-urgent { color: #a33; }

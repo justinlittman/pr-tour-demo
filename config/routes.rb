@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   resources :books, only: %i[index show] do
     resources :loans, only: :create
-    resources :reservations, only: %i[create destroy]
+    resources :holds, only: %i[create destroy]
   end
 
   resources :loans, only: [] do

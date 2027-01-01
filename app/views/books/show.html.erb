@@ -8,13 +8,13 @@
 <div class="actions">
   <% if @book.current_loan&.member == current_member %>
     <%= button_to t(".return"), return_loan_path(@book.current_loan), method: :patch %>
-  <% elsif @reservation %>
-    <% if @reservation.ready? %>
+  <% elsif @hold %>
+    <% if @hold.ready? %>
       <%= button_to t(".borrow"), book_loans_path(@book) %>
     <% end %>
-    <%= render @reservation %>
-  <% elsif @book.on_loan? || @book.next_reservation %>
-    <%= button_to t(".reserve"), book_reservations_path(@book) %>
+    <%= render @hold %>
+  <% elsif @book.on_loan? || @book.next_hold %>
+    <%= button_to t(".place_hold"), book_holds_path(@book) %>
   <% else %>
     <%= button_to t(".borrow"), book_loans_path(@book) %>
   <% end %>
