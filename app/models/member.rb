@@ -1,6 +1,6 @@
 class Member < ApplicationRecord
   has_many :loans, dependent: :destroy
-  has_many :reservations, dependent: :destroy
+  has_many :holds, dependent: :destroy
 
   validates :name, presence: true
   validates :email, presence: true, uniqueness: { case_sensitive: false }

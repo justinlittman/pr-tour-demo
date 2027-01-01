@@ -1,6 +1,6 @@
 class Book < ApplicationRecord
   has_many :loans, dependent: :destroy
-  has_many :reservations, -> { order(:position) }, dependent: :destroy
+  has_many :holds, -> { order(:position) }, dependent: :destroy
 
   validates :title, :author, presence: true
   validates :isbn, presence: true, uniqueness: true
@@ -13,12 +13,12 @@ class Book < ApplicationRecord
     current_loan.present?
   end
 
-  def next_reservation
-    reservations.pending.first
+  def next_hold
+    holds.pending.first
   end
 
   # A returned copy goes to the first member in the queue, if any.
   def offer_to_next_in_line
-    next_reservation&.notify!
+    next_hold&.notify!
   end
 end

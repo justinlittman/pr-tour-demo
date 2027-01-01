@@ -1,4 +1,4 @@
-class Reservation < ApplicationRecord
+class Hold < ApplicationRecord
   belongs_to :book
   belongs_to :member
 
@@ -11,7 +11,7 @@ class Reservation < ApplicationRecord
   # The book is waiting for this member; tell them.
   def notify!
     update!(notified_at: Time.current)
-    ReservationReadyJob.perform_later(id)
+    HoldReadyJob.perform_later(id)
   end
 
   def ready?
@@ -25,6 +25,6 @@ class Reservation < ApplicationRecord
   private
 
   def set_position
-    self.position = (book.reservations.maximum(:position) || 0) + 1
+    self.position = (book.holds.maximum(:position) || 0) + 1
   end
 end

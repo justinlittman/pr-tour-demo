@@ -2,7 +2,7 @@ class LoansController < ApplicationController
   def create
     book = Book.find(params[:book_id])
     book.loans.create!(member: current_member)
-    book.reservations.pending.find_by(member: current_member)&.fulfill!
+    book.holds.pending.find_by(member: current_member)&.fulfill!
     redirect_to book, notice: t(".notice", title: book.title)
   end
 

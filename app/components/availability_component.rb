@@ -6,10 +6,10 @@ class AvailabilityComponent < ViewComponent::Base
   end
 
   def status
-    reservation = @book.next_reservation
-    if reservation&.ready? && reservation.member == @member then :ready_for_you
+    hold = @book.next_hold
+    if hold&.ready? && hold.member == @member then :ready_for_you
     elsif @book.on_loan? then :on_loan
-    elsif reservation then :reserved
+    elsif hold then :on_hold
     else :available
     end
   end

@@ -4,7 +4,7 @@ en:
   availability_component:
     available: "Available"
     on_loan: "On loan until %{due_on}"
-    reserved: "Reserved"
+    on_hold: "On hold"
     ready_for_you: "Waiting for you"
   books:
     index:
@@ -13,23 +13,23 @@ en:
       by: "by %{author}"
       borrow: "Borrow"
       return: "Return"
-      reserve: "Reserve"
+      place_hold: "Place a hold"
   loans:
     create:
       notice: "You've borrowed %{title}."
     return:
       notice: "Thanks for returning %{title}."
-  reservations:
-    reservation:
+  holds:
+    hold:
       position:
         one: "You're next in line."
         other: "You're number %{count} in line."
-      cancel: "Cancel reservation"
+      cancel: "Cancel hold"
     create:
-      notice: "Reserved. We'll email you when it's your turn."
+      notice: "Hold placed. We'll email you when it's your turn."
     destroy:
-      notice: "Reservation cancelled."
-  reservation_mailer:
+      notice: "Hold cancelled."
+  hold_mailer:
     ready:
       subject: "%{title} is waiting for you"
       greeting: "Hi %{name},"
