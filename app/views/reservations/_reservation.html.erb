@@ -1,0 +1,4 @@
+<div class="reservation">
+  <p><%= t(".position", count: reservation.book.reservations.pending.where(position: ...reservation.position).count + 1) %></p>
+  <%= button_to t(".cancel"), book_reservation_path(reservation.book, reservation), method: :delete %>
+</div>

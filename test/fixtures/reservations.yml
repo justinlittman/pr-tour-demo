@@ -1,0 +1,9 @@
+kindred_for_cleo:
+  book: kindred
+  member: cleo
+  position: 1
+
+kindred_for_ada:
+  book: kindred
+  member: ada
+  position: 2

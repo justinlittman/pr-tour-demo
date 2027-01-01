@@ -1,0 +1,36 @@
+en:
+  layout:
+    name: "Shelf"
+  availability_component:
+    available: "Available"
+    on_loan: "On loan until %{due_on}"
+    reserved: "Reserved"
+    ready_for_you: "Waiting for you"
+  books:
+    index:
+      title: "Catalogue"
+    show:
+      by: "by %{author}"
+      borrow: "Borrow"
+      return: "Return"
+      reserve: "Reserve"
+  loans:
+    create:
+      notice: "You've borrowed %{title}."
+    return:
+      notice: "Thanks for returning %{title}."
+  reservations:
+    reservation:
+      position:
+        one: "You're next in line."
+        other: "You're number %{count} in line."
+      cancel: "Cancel reservation"
+    create:
+      notice: "Reserved. We'll email you when it's your turn."
+    destroy:
+      notice: "Reservation cancelled."
+  reservation_mailer:
+    ready:
+      subject: "%{title} is waiting for you"
+      greeting: "Hi %{name},"
+      body: "%{title} is back and set aside for you at the front desk."

@@ -1,0 +1,36 @@
+es:
+  layout:
+    name: "Shelf"
+  availability_component:
+    available: "Disponible"
+    on_loan: "Prestado hasta el %{due_on}"
+    reserved: "Reservado"
+    ready_for_you: "Te está esperando"
+  books:
+    index:
+      title: "Catálogo"
+    show:
+      by: "de %{author}"
+      borrow: "Pedir prestado"
+      return: "Devolver"
+      reserve: "Reservar"
+  loans:
+    create:
+      notice: "Has pedido prestado %{title}."
+    return:
+      notice: "Gracias por devolver %{title}."
+  reservations:
+    reservation:
+      position:
+        one: "Eres el siguiente."
+        other: "Eres el número %{count} en la fila."
+      cancel: "Cancelar reserva"
+    create:
+      notice: "Reservado. Te escribiremos cuando sea tu turno."
+    destroy:
+      notice: "Reserva cancelada."
+  reservation_mailer:
+    ready:
+      subject: "%{title} te está esperando"
+      greeting: "Hola, %{name}:"
+      body: "%{title} ha vuelto y te lo guardamos en el mostrador."

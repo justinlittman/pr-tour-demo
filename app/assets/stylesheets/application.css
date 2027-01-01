@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 40rem; padding: 1rem; color: #222; }
+.masthead a { font-weight: 700; text-decoration: none; color: inherit; }
+.flash { padding: .5rem .75rem; border-radius: .25rem; background: #eef6ee; }
+.books { list-style: none; padding: 0; }
+.book { display: flex; gap: .75rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid #eee; }
+.author { color: #666; }
+.availability { font-size: .85rem; padding: .1rem .5rem; border-radius: 1rem; background: #eee; }
+.availability-available { background: #dff3df; }
+.availability-ready-for-you { background: #fff1c2; }
+.actions { margin-top: 1rem; }

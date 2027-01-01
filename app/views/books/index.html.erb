@@ -1,0 +1,13 @@
+<% content_for :title, t(".title") %>
+
+<h1><%= t(".title") %></h1>
+
+<ul class="books">
+  <% @books.each do |book| %>
+    <li class="book">
+      <%= link_to book.title, book %>
+      <span class="author"><%= book.author %></span>
+      <%= render AvailabilityComponent.new(book: book, member: current_member) %>
+    </li>
+  <% end %>
+</ul>
