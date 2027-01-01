@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_144412) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_144445) do
   create_table "books", force: :cascade do |t|
     t.string "title"
     t.string "author"
@@ -28,7 +28,10 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_144412) do
     t.datetime "fulfilled_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "expires_at"
+    t.datetime "expired_at"
     t.index ["book_id"], name: "index_holds_on_book_id"
+    t.index ["expires_at"], name: "index_holds_on_expires_at"
     t.index ["member_id"], name: "index_holds_on_member_id"
   end
 

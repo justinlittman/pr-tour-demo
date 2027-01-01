@@ -34,3 +34,8 @@ es:
       subject: "%{title} te está esperando"
       greeting: "Hola, %{name}:"
       body: "%{title} ha vuelto y te lo guardamos en el mostrador."
+      pick_up_by: "Recógelo antes del %{time}. Después pasará al siguiente en la fila."
+    expired:
+      subject: "Tu reserva de %{title} ha caducado"
+      greeting: "Hola, %{name}:"
+      body: "No recogiste %{title} a tiempo, así que ha pasado al siguiente en la fila. Puedes reservarlo de nuevo cuando quieras."

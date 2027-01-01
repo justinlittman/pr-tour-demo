@@ -34,3 +34,8 @@ en:
       subject: "%{title} is waiting for you"
       greeting: "Hi %{name},"
       body: "%{title} is back and set aside for you at the front desk."
+      pick_up_by: "Please collect it by %{time}. After that it goes to the next member in line."
+    expired:
+      subject: "Your hold on %{title} has expired"
+      greeting: "Hi %{name},"
+      body: "You didn't collect %{title} in time, so it's gone to the next member in line. You can place a new hold any time."

@@ -1,3 +1,5 @@
 <%= t(".greeting", name: @member.first_name) %>
 
 <%= t(".body", title: @hold.book.title) %>
+
+<%= t(".pick_up_by", time: l(@expires_at, format: :long)) %>

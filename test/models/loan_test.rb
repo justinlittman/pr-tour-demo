@@ -9,7 +9,8 @@ class LoanTest < ActiveSupport::TestCase
   end
 
   test "returning a book notifies the next member in line" do
-    assert_enqueued_with(job: HoldReadyJob, args: [ holds(:kindred_for_cleo).id ]) do
+    freeze_time
+    assert_enqueued_with(job: HoldReadyJob, args: [ holds(:kindred_for_cleo).id, 3.days.from_now ]) do
       loans(:kindred_to_ben).return!
     end
     assert holds(:kindred_for_cleo).reload.ready?

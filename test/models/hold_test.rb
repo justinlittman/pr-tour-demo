@@ -15,4 +15,20 @@ class HoldTest < ActiveSupport::TestCase
     holds(:kindred_for_cleo).fulfill!
     assert_equal holds(:kindred_for_ada), books(:kindred).next_hold
   end
+
+  test "an uncollected hold lapses once its pickup window closes" do
+    hold = holds(:kindred_for_cleo)
+    hold.update!(notified_at: 4.days.ago, expires_at: 1.day.ago)
+    assert_includes Hold.lapsed, hold
+    assert_not_includes Hold.lapsed, holds(:kindred_for_ada)
+  end
+
+  test "expiring a hold offers the book to the next member" do
+    hold = holds(:kindred_for_cleo)
+    hold.update!(notified_at: 4.days.ago, expires_at: 1.day.ago)
+    hold.expire!
+    assert_not hold.reload.ready?
+    assert holds(:kindred_for_ada).reload.ready?
+    assert_equal holds(:kindred_for_ada), books(:kindred).next_hold
+  end
 end
