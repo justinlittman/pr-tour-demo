@@ -55,3 +55,5 @@ group :test do
 end
 
 gem "view_component", ">= 4.25"
+
+gem "rails-i18n", ">= 8.1"
