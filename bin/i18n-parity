@@ -1,0 +1,38 @@
+#!/usr/bin/env ruby
+# Lists English locale keys that another locale lacks. With --review, prints a GitHub review that comments on each one.
+require "json"
+require "psych"
+
+LOCALES = Dir[File.expand_path("../config/locales/*.yml", __dir__)].sort
+SOURCE = LOCALES.find { |path| File.basename(path) == "en.yml" }
+
+# Each leaf key, without its locale, mapped to the line it's defined on.
+def keys_with_lines(path)
+  root = Psych.parse_file(path).root.children[1]
+  walk = lambda do |node, prefix, out|
+    node.children.each_slice(2) do |key, value|
+      name = [ prefix, key.value ].compact.join(".")
+      value.is_a?(Psych::Nodes::Mapping) ? walk.call(value, name, out) : out[name] = key.start_line + 1
+    end
+    out
+  end
+  walk.call(root, nil, {})
+end
+
+english = keys_with_lines(SOURCE)
+missing = (LOCALES - [ SOURCE ]).flat_map do |path|
+  locale = File.basename(path, ".yml")
+  (english.keys - keys_with_lines(path).keys).map { |key| { key: key, locale: locale } }
+end
+
+if ARGV.include?("--review")
+  comments = missing.group_by { |m| m[:key] }.map do |key, gaps|
+    locales = gaps.map { |g| "`#{g[:locale]}`" }.join(", ")
+    { path: "config/locales/en.yml", line: english[key], side: "RIGHT",
+      body: "**i18n-parity:** `#{key}` has no translation in #{locales}. Members using that locale will see the key's name instead of text." }
+  end
+  puts JSON.generate(event: "COMMENT", body: "i18n-parity found #{comments.size} untranslated key#{"s" unless comments.size == 1}.", comments: comments)
+else
+  missing.each { |m| puts "#{m[:locale]}: missing #{m[:key]}" }
+  exit(missing.empty? ? 0 : 1)
+end

@@ -1,0 +1,27 @@
+name: i18n parity
+
+on:
+  pull_request:
+    paths: ["config/locales/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: Comment on untranslated keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          review=$(ruby bin/i18n-parity --review)
+          if [ "$(echo "$review" | ruby -rjson -e 'print JSON.parse($stdin.read)["comments"].size')" != "0" ]; then
+            echo "$review" | gh api "repos/${{ github.repository }}/pulls/$PR/reviews" --method POST --input -
+          fi
